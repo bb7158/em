@@ -1,59 +1,24 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>Pro Email Designer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Email Designer | Open Source</title>
+    
     <link rel="stylesheet" href="https://unpkg.com/grapesjs/dist/css/grapes.min.css">
     <script src="https://unpkg.com/grapesjs"></script>
     <script src="https://unpkg.com/grapesjs-preset-newsletter"></script>
     
-    <style>
-        body, html { height: 100%; margin: 0; overflow: hidden; }
-        /* Custom Styling for the Top Bar */
-        .gjs-pn-commands { background-color: #2c3e50; }
-        .gjs-logo { padding: 10px; color: white; font-family: sans-serif; font-weight: bold; }
-    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div id="gjs"></div>
 
-    <script>
-        const editor = grapesjs.init({
-            container: '#gjs',
-            height: '100vh',
-            storageManager: {
-                type: 'local', // Saves your work in the browser automatically!
-                autosave: true,
-                stepsBeforeSave: 1,
-            },
-            plugins: ['gjs-preset-newsletter'],
-            pluginsOpts: {
-                'gjs-preset-newsletter': {
-                    modalTitleImport: 'Import Template',
-                }
-            }
-        });
+    <div id="toast-container"></div>
 
-        // 1. Add Download Button
-        editor.Panels.addButton('options', [{
-            id: 'download-html',
-            className: 'fa fa-download',
-            command: 'download-pkg',
-            attributes: { title: 'Download Email HTML' }
-        }]);
-
-        // 2. Define the Download Logic
-        editor.Commands.add('download-pkg', {
-            run: (editor) => {
-                // This gets the HTML and embeds the CSS directly (Inlining)
-                const html = editor.runCommand('gjs-get-inlined-html');
-                const blob = new Blob([html], {type: 'text/html'});
-                const a = document.createElement('a');
-                a.href = URL.createObjectURL(blob);
-                a.download = 'newsletter-template.html';
-                a.click();
-            }
-        });
-    </script>
+    <script src="main.js"></script>
 </body>
 </html>
